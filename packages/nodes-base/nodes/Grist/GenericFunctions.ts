@@ -102,7 +102,9 @@ export function isSafeInteger(val: number) {
 export function parseFilterProperties(filterProperties: GristFilterProperties) {
 	return filterProperties.reduce<{ [key: string]: Array<string | number> }>((acc, cur) => {
 		acc[cur.field] = acc[cur.field] ?? [];
-		const values = isSafeInteger(Number(cur.values)) ? Number(cur.values) : cur.values;
+		const asNumber = Number(cur.values);
+		const values =
+			isSafeInteger(asNumber) && String(asNumber) === cur.values ? asNumber : cur.values;
 		acc[cur.field].push(values);
 		return acc;
 	}, {});
